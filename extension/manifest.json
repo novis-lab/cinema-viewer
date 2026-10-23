@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Cinema Viewer — Compagnon Chrome",
+  "version": "0.8.0",
+  "description": "Navigateur compagnon de Cinema Viewer : historique, recherches intelligentes et recommandations YouTube, sans API YouTube.",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1:18765/*",
+    "http://localhost:18765/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Cinema Viewer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "extract.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ],
+  "icons": {
+    "128": "icon-128.png"
+  },
+  "minimum_chrome_version": "116"
+}
