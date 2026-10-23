@@ -1,0 +1,21 @@
+{
+  "passed": 15,
+  "checks": [
+    "fixture entry can be skipped, dates/resume and all dashboard opinions visible; no iframe",
+    "hover/arrows stay silent; Enter explicitly starts unmuted video",
+    "all playback feedback including seen/unseen/save keeps the same running player",
+    "right-edge reveal/collapse and keyboard retention use the SAME iframe/origin, no native window",
+    "app fullscreen retains feedback; closing preserves a true playback checkpoint",
+    "fixture storage restore across page recreation restores proposals silently; one-click resume restores checkpoint",
+    "dashboard Already seen removes the suggestion and records honest history",
+    "multi-category/mood/free text prepares bounded real queue with visible literal queries; no playback",
+    "live progress consumes queued result batches; new selection scoped to this search, one per chain",
+    "shuffle discovers another reserve page, then truthfully signals exhaustion without fake rotation/job",
+    "relaunch during playback leaves current player intact; new selection applied only on explicit action",
+    "background/alarm results reappear as an explicit new-selection action, not an invisible old-scoped reserve",
+    "Stop cancels pending jobs and directly offers the useful partial results already collected",
+    "four viewport sizes: visible readable feedback, accessible composer, no overflow; >=200px main embed",
+    "no uncaught JavaScript errors in DOM fixture journeys"
+  ],
+  "limits": "Real DOM/CSS and FastAPI/SQLite. Chromium navigation is blocked by the managed test environment: pages loaded in an about:blank fixture with simulated Storage and API bridge. YouTube SDK/stream/thumbnails/extension batches mocked. Not tested: real YouTube account, HTTP-origin playback, Chrome extension in production, native Mac PWA installation."
+}
